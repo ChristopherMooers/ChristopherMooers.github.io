@@ -4,11 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Christopher Mooers' software engineering portfolio showcasing computer science projects, secure software development, algorithms, and databases.">
+
   <title>Christopher Mooers | Software Engineering Portfolio</title>
 
   <style>
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -34,8 +40,26 @@
       color: #72b9ff;
     }
 
+    h3 {
+      color: #ffffff;
+    }
+
+    h4 {
+      color: #83c6ff;
+    }
+
     a {
       color: #83c6ff;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #83c6ff;
+      outline-offset: 4px;
     }
 
     nav {
@@ -45,7 +69,8 @@
     }
 
     nav a {
-      margin: 0 15px;
+      display: inline-block;
+      margin: 5px 15px;
       text-decoration: none;
       font-weight: bold;
     }
@@ -75,7 +100,108 @@
     }
 
     .card h3 {
+      margin-top: 0;
+    }
+
+    .artifact {
+      background: #17243a;
+      border: 1px solid #344963;
+      padding: 28px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .artifact h3 {
+      margin-top: 0;
+    }
+
+    .technology {
+      color: #b9c5d6;
+      font-size: 0.95rem;
+    }
+
+    .status {
+      display: inline-block;
+      background: #344963;
+      color: #e5eaf2;
+      padding: 4px 12px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .completed {
+      background: #204638;
+      color: #b8f0d4;
+    }
+
+    .artifact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: #223f60;
+      border: 1px solid #4b7298;
+      color: #e5eaf2;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .button:hover {
+      background: #34577d;
       color: #ffffff;
+    }
+
+    .evidence {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #344963;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    figure {
+      margin: 20px 0;
+    }
+
+    figcaption {
+      color: #b9c5d6;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    details {
+      background: #1c2b43;
+      border: 1px solid #344963;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: #83c6ff;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .narrative {
+      margin-top: 20px;
+    }
+
+    .note {
+      border-left: 3px solid #72b9ff;
+      padding: 10px 15px;
+      background: #1c2b43;
+      margin: 20px 0;
     }
 
     footer {
@@ -95,8 +221,25 @@
       }
 
       nav a {
-        display: inline-block;
         margin: 5px 10px;
+      }
+
+      .artifact {
+        padding: 18px;
+      }
+
+      .artifact-links {
+        flex-direction: column;
+      }
+
+      .button {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -110,7 +253,7 @@
     <p>Southern New Hampshire University</p>
   </header>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#portfolio">Capstone</a>
@@ -118,6 +261,8 @@
   </nav>
 
   <main>
+
+    <!-- Professional Introduction -->
 
     <section id="about">
       <h2>About Me</h2>
@@ -137,54 +282,99 @@
         C++, and Python, along with software design,
         testing, and database technologies.
       </p>
+
+      <p>
+        My professional goal is to pursue a career in
+        software engineering where I can apply my
+        technical knowledge, problem-solving abilities,
+        and commitment to continuous learning to develop
+        reliable, maintainable, and secure software.
+      </p>
     </section>
+
+    <!-- Featured Projects -->
 
     <section id="projects">
       <h2>Featured Projects</h2>
 
       <div class="projects">
 
-        <div class="card">
+        <article class="card">
           <h3>SQL Injection Prevention</h3>
-          <p>C++ | SQLite | CS 405</p>
+
+          <p class="technology">
+            C++ | SQLite | CS 405
+          </p>
+
+          <span class="status completed">
+            Enhancement Complete
+          </span>
 
           <p>
-            A secure coding application selected for
-            software engineering and design enhancements.
-            Planned improvements include object-oriented
-            architecture, SQLite prepared statements,
-            improved error handling, and automated testing.
+            A secure coding application enhanced through
+            object-oriented architecture, SQLite prepared
+            statements, parameter binding, improved
+            resource management, and structured error
+            handling.
           </p>
-        </div>
 
-        <div class="card">
+          <a href="#enhancement-one">
+            View Enhancement One
+          </a>
+        </article>
+
+        <article class="card">
           <h3>Customer Management Application</h3>
-          <p>C++ | CS 410</p>
+
+          <p class="technology">
+            C++ | CS 410
+          </p>
+
+          <span class="status">
+            Publication Forthcoming
+          </span>
 
           <p>
             A customer management application selected
-            for algorithms and data structures enhancements.
-            Planned improvements include efficient customer
-            lookup, searching, sorting, and improved
-            data organization.
+            for algorithms and data structures enhancements,
+            emphasizing efficient customer lookup,
+            searching, sorting, and improved data
+            organization.
           </p>
-        </div>
 
-        <div class="card">
+          <a href="#enhancement-two">
+            View Project Overview
+          </a>
+        </article>
+
+        <article class="card">
           <h3>Animal Shelter Dashboard</h3>
-          <p>Python | MongoDB | CS 340</p>
+
+          <p class="technology">
+            Python | MongoDB | CS 340
+          </p>
+
+          <span class="status">
+            Publication Forthcoming
+          </span>
 
           <p>
             A database-driven animal shelter application
-            selected for database enhancements.
-            Planned improvements include database indexing,
-            query optimization, input validation,
-            and secure database interactions.
+            selected for database enhancements, emphasizing
+            database indexing, query optimization,
+            input validation, and secure database
+            interactions.
           </p>
-        </div>
+
+          <a href="#enhancement-three">
+            View Project Overview
+          </a>
+        </article>
 
       </div>
     </section>
+
+    <!-- Capstone Overview -->
 
     <section id="portfolio">
       <h2>CS 499 Capstone ePortfolio</h2>
@@ -192,14 +382,19 @@
       <p>
         This ePortfolio documents my growth throughout
         the Computer Science program at Southern New
-        Hampshire University. It will showcase three
-        enhanced software artifacts representing software
-        engineering and design, algorithms and data
-        structures, and databases.
+        Hampshire University. It showcases software
+        artifacts representing three key areas of
+        computer science:
       </p>
 
+      <ul>
+        <li>Software Design and Engineering</li>
+        <li>Algorithms and Data Structures</li>
+        <li>Databases</li>
+      </ul>
+
       <p>
-        Each enhancement will demonstrate my ability
+        Each enhancement demonstrates my ability
         to evaluate existing software, identify areas
         for improvement, and implement solutions that
         emphasize functionality, performance,
@@ -207,17 +402,520 @@
       </p>
 
       <p>
-        As the capstone progresses, this website will
-        include original and enhanced source code,
-        a code review, technical narratives,
-        and a professional self-assessment.
+        The portfolio will include original and enhanced
+        source code, a code review, reflective narratives,
+        testing evidence, and a professional
+        self-assessment.
       </p>
 
       <p>
         <strong>Current Status:</strong>
-        Capstone enhancement planning in progress.
+        Enhancement One completed. Additional capstone
+        materials will be published as the portfolio
+        develops.
       </p>
     </section>
+
+    <!-- Enhancement One -->
+
+    <section id="enhancement-one">
+
+      <h2>Enhancement One</h2>
+
+      <article class="artifact">
+
+        <h3>Software Design and Engineering</h3>
+
+        <span class="status completed">
+          Enhancement Complete
+        </span>
+
+        <h4>SQL Injection Prevention</h4>
+
+        <p class="technology">
+          Original Course: CS 405 - Secure Coding<br>
+          Technologies: C++, SQLite, Visual Studio<br>
+          Enhancement Completed: November 2026
+        </p>
+
+        <p>
+          This artifact demonstrates improvements in
+          software architecture, maintainability,
+          database security, resource management,
+          and error handling.
+        </p>
+
+        <p>
+          The original application relied on regular
+          expression matching to identify potentially
+          malicious SQL queries. The enhanced application
+          introduces a reusable database management class
+          and parameterized queries to provide a more
+          reliable approach to SQL injection prevention.
+        </p>
+
+        <h4>Implemented Enhancements</h4>
+
+        <ul>
+          <li>
+            Object-oriented DatabaseManager class
+          </li>
+
+          <li>
+            SQLite prepared statements and parameter binding
+          </li>
+
+          <li>
+            Improved database resource management using RAII
+          </li>
+
+          <li>
+            Smart pointers with a custom SQLite statement deleter
+          </li>
+
+          <li>
+            Structured error handling and query status reporting
+          </li>
+
+          <li>
+            Removal of plaintext passwords from console output
+          </li>
+
+          <li>
+            Testing of legitimate input, malicious input,
+            and database failure conditions
+          </li>
+        </ul>
+
+        <div class="note">
+          <strong>Academic Demonstration:</strong>
+          The original regex-based implementation remains
+          available for comparison. The enhanced
+          DatabaseManager provides a separate parameterized
+          query pathway. This project demonstrates secure
+          coding principles and is not intended to serve
+          as a production authentication system.
+        </div>
+
+        <h4>Source Code and Documentation</h4>
+
+        <div class="artifact-links">
+
+          <a class="button"
+             href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-one/Original"
+             target="_blank"
+             rel="noopener noreferrer">
+            Original Source Code
+          </a>
+
+          <a class="button"
+             href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-one/CS499_SQLInjection_Enhanced"
+             target="_blank"
+             rel="noopener noreferrer">
+            Enhanced Source Code
+          </a>
+
+          <a class="button"
+             href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-one"
+             target="_blank"
+             rel="noopener noreferrer">
+            Project Repository
+          </a>
+
+          <a class="button"
+             href="enhancement-one/Enhancement-One-Narrative.docx"
+             download>
+            Download Narrative
+          </a>
+
+        </div>
+
+        <!-- Testing Evidence -->
+
+        <h4>Testing and Validation</h4>
+
+        <p>
+          The enhanced application was tested using valid
+          usernames, nonexistent users, usernames containing
+          apostrophes, SQL injection attempts, and an unopened
+          database connection.
+        </p>
+
+        <p>
+          Testing demonstrated that parameterized queries
+          treated malicious SQL strings as ordinary data
+          while preserving legitimate query functionality.
+          Additional testing verified that database failures
+          were reported separately from successful queries
+          that returned no matching records.
+        </p>
+
+        <figure>
+          <a href="enhancement-one/CS%20499_EnhancementOne_TestResults.png"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <img class="evidence"
+                 src="enhancement-one/CS%20499_EnhancementOne_TestResults.png"
+                 alt="Console output documenting testing of the enhanced SQL Injection Prevention application."
+                 loading="lazy">
+          </a>
+
+          <figcaption>
+            Enhancement One testing evidence.
+            Select the image to view the full-size screenshot.
+          </figcaption>
+        </figure>
+
+        <!-- Reflective Narrative -->
+
+        <details>
+          <summary>Read Full Reflective Narrative</summary>
+
+          <div class="narrative">
+
+            <h4>Artifact Description</h4>
+
+            <p>
+              The artifact I selected for my software design
+              and engineering enhancement was my SQL Injection
+              Prevention project, originally developed in
+              CS 405: Secure Coding. The project was written
+              in C++ and used SQLite to demonstrate how SQL
+              injection attacks can manipulate database queries.
+              The original application created an in-memory
+              database containing sample user records,
+              executed queries, and simulated SQL injection
+              attempts. To address these attacks, I implemented
+              regular expression matching to identify suspicious
+              SQL patterns and prevent potentially malicious
+              queries from executing.
+            </p>
+
+            <p>
+              Although the original application demonstrated
+              an understanding of SQL injection vulnerabilities,
+              its approach relied on recognizing specific attack
+              patterns. This introduced limitations because
+              attackers can construct malicious queries in
+              different ways, and legitimate input may contain
+              characters that resemble suspicious SQL syntax.
+              I selected this artifact because it provided an
+              opportunity to improve the application's underlying
+              design while implementing a more reliable method
+              of preventing SQL injection.
+            </p>
+
+            <h4>Justification for Inclusion in the Portfolio</h4>
+
+            <p>
+              I chose this artifact for my professional
+              ePortfolio because it demonstrates my ability
+              to evaluate an existing software solution,
+              identify areas for improvement, and apply
+              software engineering principles to create a
+              more secure and maintainable application.
+            </p>
+
+            <p>
+              The most significant enhancement was the
+              introduction of a reusable DatabaseManager class.
+              Rather than placing all database operations
+              within the main application, I separated database
+              connection management, initialization, and query
+              execution into a dedicated class. This improved
+              the organization of the code and established a
+              structure that could be reused or expanded in
+              future applications.
+            </p>
+
+            <p>
+              I also implemented SQLite prepared statements
+              and parameter binding using
+              <code>sqlite3_prepare_v2()</code> and
+              <code>sqlite3_bind_text()</code>.
+              Unlike the original regular expression approach,
+              parameter binding separates user input from
+              executable SQL commands. This prevents malicious
+              input from changing the intended structure of
+              a parameterized query.
+            </p>
+
+            <p>
+              Another improvement involved resource management.
+              I implemented the Resource Acquisition Is
+              Initialization (RAII) principle through a class
+              destructor and <code>std::unique_ptr</code>
+              with a custom SQLite statement deleter.
+              This allows prepared statements to be finalized
+              automatically when they are no longer needed,
+              reducing the possibility of resource leaks.
+            </p>
+
+            <p>
+              Additionally, I improved error handling by
+              modifying the query method to return a Boolean
+              indicating whether an operation succeeded while
+              storing retrieved records in a separate vector.
+              This allows the application to distinguish
+              between a successful query that returns no
+              records and a query that fails. I also removed
+              plaintext passwords from console output to
+              reduce unnecessary exposure of sensitive
+              information.
+            </p>
+
+            <p>
+              These enhancements demonstrate my understanding
+              of object-oriented design, secure database
+              programming, resource management, and
+              maintainable software architecture.
+            </p>
+
+            <h4>Course Outcomes Demonstrated</h4>
+
+            <p>
+              This enhancement supports several of the
+              computer science program outcomes identified
+              in my original enhancement plan.
+            </p>
+
+            <p>
+              <strong>Course Outcome Three:</strong>
+              The enhancement demonstrates my ability to
+              design and evaluate computing solutions while
+              considering the tradeoffs between different
+              approaches. By comparing regular expression-based
+              SQL injection detection with parameterized queries,
+              I evaluated the limitations of pattern matching
+              and implemented a solution that more reliably
+              separates SQL commands from user input. I also
+              improved the application's organization by
+              introducing a dedicated database management class.
+            </p>
+
+            <p>
+              <strong>Course Outcome Four:</strong>
+              I demonstrated the use of industry-standard
+              software engineering practices and tools.
+              I developed and tested the enhanced application
+              in Microsoft Visual Studio using C++ and SQLite.
+              The implementation incorporated object-oriented
+              programming, prepared statements, RAII, and
+              structured error handling. These practices improve
+              code maintainability and support more reliable
+              application development.
+            </p>
+
+            <p>
+              <strong>Course Outcome Five:</strong>
+              The enhancement demonstrates a security-focused
+              approach to software development. Instead of
+              relying exclusively on detecting suspicious input,
+              I implemented parameter binding to prevent
+              user-supplied values from being interpreted as
+              SQL instructions. I also reduced the exposure of
+              sensitive information by removing passwords from
+              displayed query results.
+            </p>
+
+            <p>
+              The original regex-based implementation remains
+              in the application as a demonstration of the
+              earlier approach, while the new DatabaseManager
+              provides a separate secure query pathway.
+              This distinction allows the enhanced artifact
+              to illustrate the improvements without
+              misrepresenting the original functionality as
+              having been completely replaced.
+            </p>
+
+            <h4>Reflection on the Enhancement Process</h4>
+
+            <p>
+              Completing this enhancement strengthened my
+              understanding of how software design decisions
+              influence application security, reliability,
+              and maintainability. One of the most important
+              lessons was recognizing that identifying malicious
+              input is not necessarily the most effective way
+              to prevent SQL injection. By using prepared
+              statements and parameter binding, I was able to
+              address the underlying vulnerability rather than
+              attempting to recognize every possible attack
+              pattern.
+            </p>
+
+            <p>
+              I encountered several challenges during development.
+              Initially, Visual Studio could not locate the
+              SQLite header file because some of the original
+              project files were stored in a different directory
+              from the newly created project. Resolving these
+              errors required examining file locations,
+              organizing the project structure, and ensuring
+              the required source files were accessible to
+              the compiler.
+            </p>
+
+            <p>
+              Another challenge occurred while introducing
+              RAII-based resource management. Changing the
+              SQLite statement pointer to a
+              <code>std::unique_ptr</code> required updating
+              the function calls to access the underlying
+              pointer correctly. This helped reinforce my
+              understanding of smart pointers, ownership,
+              and the importance of managing resources
+              consistently.
+            </p>
+
+            <p>
+              I also improved the application's error handling
+              after recognizing that an empty result vector
+              could represent either a valid search with no
+              matches or a database failure. Separating the
+              operation's success status from its results
+              made the method's behavior clearer and more
+              dependable.
+            </p>
+
+            <p>
+              To verify the enhancements, I tested legitimate
+              usernames, nonexistent users, usernames containing
+              apostrophes, and SQL injection attempts.
+              The enhanced application successfully retrieved
+              expected records for valid usernames, including
+              O'Brien, while treating malicious SQL strings
+              as ordinary data. I also tested a query against
+              an unopened database connection and confirmed
+              that the application reported the failure
+              correctly. The application completed these
+              tests successfully.
+            </p>
+
+            <p>
+              Overall, this enhancement helped me move beyond
+              simply making an application function correctly
+              and toward designing software that is secure,
+              maintainable, and easier to extend. The experience
+              reinforced the importance of evaluating existing
+              code, applying established software engineering
+              practices, and validating improvements through
+              testing. These are skills I intend to continue
+              developing and applying throughout my career
+              in software engineering.
+            </p>
+
+          </div>
+        </details>
+
+      </article>
+    </section>
+
+    <!-- Enhancement Two -->
+
+    <section id="enhancement-two">
+
+      <h2>Enhancement Two</h2>
+
+      <article class="artifact">
+
+        <h3>Algorithms and Data Structures</h3>
+
+        <span class="status">
+          Publication Forthcoming
+        </span>
+
+        <h4>Customer Management Application</h4>
+
+        <p class="technology">
+          Original Course: CS 410<br>
+          Technologies: C++, Visual Studio
+        </p>
+
+        <p>
+          This artifact focuses on improving the organization,
+          efficiency, and maintainability of a customer
+          management application through appropriate data
+          structures and algorithms.
+        </p>
+
+        <p>
+          The original and enhanced source code, reflective
+          narrative, and testing evidence will be published
+          in this section.
+        </p>
+
+      </article>
+    </section>
+
+    <!-- Enhancement Three -->
+
+    <section id="enhancement-three">
+
+      <h2>Enhancement Three</h2>
+
+      <article class="artifact">
+
+        <h3>Databases</h3>
+
+        <span class="status">
+          Publication Forthcoming
+        </span>
+
+        <h4>Animal Shelter Dashboard</h4>
+
+        <p class="technology">
+          Original Course: CS 340<br>
+          Technologies: Python, MongoDB, Dash
+        </p>
+
+        <p>
+          This artifact focuses on improving database
+          interactions, query efficiency, data validation,
+          and security within a database-driven animal
+          shelter dashboard.
+        </p>
+
+        <p>
+          The original and enhanced source code, reflective
+          narrative, and testing evidence will be published
+          in this section.
+        </p>
+
+      </article>
+    </section>
+
+    <!-- Code Review -->
+
+    <section id="code-review">
+
+      <h2>Informal Code Review</h2>
+
+      <article class="artifact">
+
+        <span class="status">
+          Publication Forthcoming
+        </span>
+
+        <p>
+          The capstone code review examines the original
+          functionality of the selected artifacts, identifies
+          opportunities for improvement, and explains the
+          planned enhancements across all three computer
+          science categories.
+        </p>
+
+        <p>
+          The code review video will be available here
+          as part of the completed ePortfolio.
+        </p>
+
+      </article>
+    </section>
+
+    <!-- Contact -->
 
     <section id="contact">
       <h2>Connect</h2>
@@ -241,6 +939,10 @@
   <footer>
     <p>
       Christopher Mooers | Software Engineering Portfolio
+    </p>
+
+    <p>
+      Southern New Hampshire University | CS 499 Capstone
     </p>
   </footer>
 
