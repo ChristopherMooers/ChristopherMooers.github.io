@@ -343,19 +343,19 @@
           </p>
 
           <span class="status">
-            Publication Forthcoming
+            Pending Instructor Feedback
           </span>
 
           <p>
             A database-driven animal shelter application
-            selected for database enhancements, emphasizing
+            enhanced through
             database indexing, query optimization,
             input validation, and secure database
             interactions.
           </p>
 
           <a href="#enhancement-three">
-            View Project Overview
+            View Enhancement Three
           </a>
         </article>
 
@@ -398,9 +398,9 @@
 
       <p>
         <strong>Current Status:</strong>
-        Enhancements One and Two completed. Additional capstone
-        materials will be published as the portfolio
-        develops.
+        Enhancements One and Two completed. Enhancement Three is
+        published pending instructor feedback. Additional capstone
+        materials will be published as the portfolio develops.
       </p>
     </section>
 
@@ -896,37 +896,103 @@
     <!-- Enhancement Three -->
 
     <section id="enhancement-three">
-
       <h2>Enhancement Three</h2>
-
       <article class="artifact">
-
         <h3>Databases</h3>
-
-        <span class="status">
-          Publication Forthcoming
-        </span>
-
+        <span class="status">Pending Instructor Feedback</span>
         <h4>Animal Shelter Dashboard</h4>
-
-        <p class="technology">
-          Original Course: CS 340<br>
-          Technologies: Python, MongoDB, Dash
-        </p>
-
-        <p>
-          This artifact focuses on improving database
-          interactions, query efficiency, data validation,
-          and security within a database-driven animal
-          shelter dashboard.
-        </p>
-
-        <p>
-          The original and enhanced source code, reflective
-          narrative, and testing evidence will be published
-          in this section.
-        </p>
-
+        <p class="technology">Original Course: CS 340 - Client/Server Development<br>
+          Technologies: Python, MongoDB, PyMongo, Dash<br>
+          Enhancement Submitted: November 2026</p>
+        <p>The original Jupyter Notebook dashboard retrieves, filters, and visualizes Austin Animal Center records for the fictional rescue organization Grazioso Salvare. The enhanced standalone Python application improves database query efficiency, scalability, configuration, and data integrity.</p>
+        <h4>Implemented Enhancements</h4>
+        <ul>
+          <li>Single-field and compound MongoDB indexes</li>
+          <li>Query execution analysis using MongoDB Compass</li>
+          <li>Server-side pagination using skip() and limit(), with consistent document ID ordering</li>
+          <li>Environment-based database configuration and improved exception handling</li>
+          <li>CRUD input validation and safeguards against empty update and delete queries</li>
+          <li>Standalone Dash application with matching record counts, database-driven breed summaries, and improved geolocation handling</li>
+        </ul>
+        <div class="note"><strong>Design Trade-offs:</strong> Indexes can reduce documents examined but require additional storage and may add write overhead. Performance depends on query selectivity. The broad animal-type query examined fewer documents with an index but took 20 ms instead of 6 ms in the recorded test.</div>
+        <div class="note"><strong>Academic Demonstration:</strong> Original notebook credentials were replaced with placeholders, outputs cleared, and the CRUD filename aligned with its import for public publication. Running the dashboard requires a configured Python and MongoDB environment; GitHub Pages displays documentation rather than hosting the Python application.</div>
+        <h4>Source Code and Documentation</h4>
+        <div class="artifact-links">
+          <a class="button" href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-three/Original" target="_blank" rel="noopener noreferrer">Original Source Code</a>
+          <a class="button" href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-three/Enhanced" target="_blank" rel="noopener noreferrer">Enhanced Source Code</a>
+          <a class="button" href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-three" target="_blank" rel="noopener noreferrer">Project Repository</a>
+          <a class="button" href="enhancement-three/Enhancement-Three-Narrative.docx" download>Download Narrative</a>
+        </div>
+        <h4>Testing and Validation</h4>
+        <p>For the representative rescue-filter query, the compound index reduced documents examined from 10,000 to 17 (99.83%), while returning the same 17 records. Reported execution time decreased from 8 ms to 0 ms in this test; these measurements are not a guarantee of future execution times.</p>
+        <p>Pagination testing returned 25 records on each of two consecutive pages with zero overlapping document IDs. Mock-based CRUD testing returned zero for empty update and delete queries and recorded no database calls.</p>
+        <figure>
+          <a href="enhancement-three/Enhanced/Enhanced_Dashboard_Map.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/Enhanced_Dashboard_Map.png" alt="Enhanced dashboard showing filtered results, breed chart, pagination controls, and selected animal map marker." loading="lazy"></a>
+          <figcaption>Enhanced dashboard showing filtered results, breed chart, pagination controls, and selected animal map marker. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/Compound_Index_Before.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/Compound_Index_Before.png" alt="Compound-filter baseline: forced collection scan examined 10,000 documents and returned 17." loading="lazy"></a>
+          <figcaption>Compound-filter baseline: forced collection scan examined 10,000 documents and returned 17. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/Compound_Index_After.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/Compound_Index_After.png" alt="Compound-index scan examined 17 documents and returned the same 17." loading="lazy"></a>
+          <figcaption>Compound-index scan examined 17 documents and returned the same 17. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/Pagination_Test.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/Pagination_Test.png" alt="Pagination test: 25 records per page and zero overlapping records." loading="lazy"></a>
+          <figcaption>Pagination test: 25 records per page and zero overlapping records. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/CRUD_Safety_Test.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/CRUD_Safety_Test.png" alt="Mock-based CRUD safety test: empty update and delete queries returned zero without database calls." loading="lazy"></a>
+          <figcaption>Mock-based CRUD safety test: empty update and delete queries returned zero without database calls. Select the image to view full size.</figcaption>
+        </figure>
+        <details>
+          <summary>View Additional Database Testing Evidence</summary>
+        <figure>
+          <a href="enhancement-three/Enhanced/CS499_Database_Indexes.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/CS499_Database_Indexes.png" alt="MongoDB Compass showing the available single-field and compound indexes." loading="lazy"></a>
+          <figcaption>MongoDB Compass showing the available single-field and compound indexes. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/CS499_Database_Before_Index.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/CS499_Database_Before_Index.png" alt="Broad animal-type query before indexing: 10,000 documents examined, 5,589 returned, 6 ms." loading="lazy"></a>
+          <figcaption>Broad animal-type query before indexing: 10,000 documents examined, 5,589 returned, 6 ms. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/CS499_Database_After_Index.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/CS499_Database_After_Index.png" alt="Broad animal-type query using an index: 5,589 documents examined and returned, 20 ms." loading="lazy"></a>
+          <figcaption>Broad animal-type query using an index: 5,589 documents examined and returned, 20 ms. Select the image to view full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="enhancement-three/Enhanced/CS499_Database_Compound_Index.png" target="_blank" rel="noopener noreferrer"><img class="evidence" src="enhancement-three/Enhanced/CS499_Database_Compound_Index.png" alt="Visual explain plan showing the compound rescue filter index and 17 matching documents." loading="lazy"></a>
+          <figcaption>Visual explain plan showing the compound rescue filter index and 17 matching documents. Select the image to view full size.</figcaption>
+        </figure>
+        </details>
+        <details>
+          <summary>Read Full Reflective Narrative</summary>
+          <div class="narrative">
+            <h4>Artifact Description</h4>
+            <p>The artifact I selected for the database enhancement is the Animal Shelter Dashboard originally developed in April 2026 for CS 340: Client/Server Development. The application was developed using Python, MongoDB, PyMongo, and Dash to provide an interactive dashboard for analyzing animal shelter records from the Austin Animal Center (AAC) dataset. The application was designed for a fictional organization, Grazioso Salvare, to assist in identifying potential candidates for different types of rescue training.</p>
+            <p>The original artifact consisted of a reusable Python CRUD module and a Jupyter Notebook dashboard that allowed users to retrieve, filter, and visualize information stored in MongoDB. Although the original application successfully met its functional requirements, there were opportunities to improve database performance, scalability, security, and maintainability. I enhanced this artifact in November 2026 as part of my computer science capstone.</p>
+            <h4>Justification and Enhancements</h4>
+            <p>I selected this artifact for inclusion in my ePortfolio because it demonstrates my ability to integrate database management with software development and create an application that transforms stored data into meaningful information. Unlike an application that simply stores and retrieves information, this project demonstrates how database design and query optimization can directly influence the performance and usability of an application.</p>
+            <p>One of the most significant enhancements was the implementation of a compound index in MongoDB. The index was designed around fields commonly used when filtering animal records, including animal type, breed, sex, and age. I used MongoDB&#x27;s query execution statistics to evaluate the effectiveness of the index rather than assuming that its implementation would improve performance.</p>
+            <p>During testing, a representative query without the compound index examined 10,000 documents to return 17 matching records. After applying the compound index, the same query examined only 17 documents while returning the same 17 records. This represented a 99.83% reduction in the number of documents examined. The reported execution time also decreased from eight milliseconds to zero milliseconds during this particular test. These results demonstrate how appropriate indexing can reduce unnecessary database operations while maintaining the accuracy of query results.</p>
+            <p>Another enhancement was the implementation of server-side pagination. The original dashboard retrieved all matching records from MongoDB before performing pagination within the application. The enhanced version uses MongoDB&#x27;s skip() and limit() methods to retrieve smaller subsets of records for display. I also implemented consistent sorting by the MongoDB document identifier to provide predictable ordering between pages. Testing confirmed that two consecutive pages containing 25 records each had no overlapping document identifiers.</p>
+            <p>Additional improvements included enhanced input validation, safeguards against accidental bulk updates and deletions caused by empty queries, improved exception handling, and environment-based database configuration. Moving connection settings outside the source code reduces the need to hardcode sensitive information and allows the application to be configured for different environments.</p>
+            <p>I also transitioned the dashboard from its original Jupyter Notebook implementation to a standalone Python application. The enhanced dashboard maintains the original interactive functionality while incorporating server-side pagination, matching record counts, database-driven breed summaries, and improved geolocation handling. These enhancements demonstrate my ability to evaluate an existing application and improve its underlying architecture without sacrificing its intended functionality.</p>
+            <h4>Course Outcome Alignment</h4>
+            <p>The enhancements completed for this artifact align with the course outcomes identified in my Module One enhancement plan.</p>
+            <p>Course Outcome Three focuses on designing and evaluating computing solutions using algorithmic principles and computer science practices while considering design trade-offs. I demonstrated this outcome by implementing and evaluating compound indexing and server-side pagination. Comparing query execution statistics allowed me to make an evidence-based assessment of database performance. I also gained a better understanding of the trade-offs associated with indexing, including additional storage requirements and potential overhead during write operations.</p>
+            <p>Course Outcome Four focuses on demonstrating the use of innovative techniques, skills, and tools in computing practices. I demonstrated this outcome through the use of MongoDB Compass, PyMongo, Python, Dash, and MongoDB query execution analysis. Implementing database-side operations and testing their effectiveness allowed me to apply industry-relevant tools and techniques to improve an existing software application.</p>
+            <p>Course Outcome Five focuses on developing a security mindset that anticipates vulnerabilities and incorporates appropriate safeguards. I addressed this outcome by implementing environment-based database configuration, strengthening CRUD input validation, and preventing update and delete operations from executing when an empty query is provided. These improvements demonstrate the importance of considering both intentional misuse and accidental actions that could compromise data integrity.</p>
+            <p>I believe the completed enhancements meet the primary objectives established in my original enhancement plan. No significant changes to my planned course outcome coverage are necessary at this stage. However, the enhancement process provided additional opportunities to demonstrate maintainability, application portability, and evidence-based performance evaluation.</p>
+            <h4>Reflection on the Enhancement Process</h4>
+            <p>The process of enhancing this artifact helped me develop a deeper understanding of the relationship between database design and overall application performance. When I originally developed the dashboard, my primary focus was ensuring that the application successfully connected to MongoDB and displayed the requested information. During the enhancement process, I shifted my focus toward evaluating how efficiently and reliably the application performed those operations.</p>
+            <p>One of the most valuable lessons I learned was the importance of measuring performance rather than relying on assumptions. Although I understood the general purpose of database indexes, examining MongoDB&#x27;s execution statistics provided a clearer understanding of how indexes influence query execution. Observing the reduction from 10,000 examined documents to 17 demonstrated the practical benefits of designing indexes around specific query patterns. It also reinforced that database optimization should be based on the requirements and behavior of the application rather than simply creating indexes on every available field.</p>
+            <p>Another challenge involved implementing server-side pagination while maintaining the interactive functionality of the dashboard. Retrieving smaller subsets of records required reconsidering how the data table, breed chart, and geolocation map interacted with the database. In particular, I needed to distinguish between the records displayed on an individual page and the complete set of records matching a selected filter. This reinforced the importance of separating application responsibilities and understanding how changes to one component can affect other parts of a system.</p>
+            <p>I also encountered challenges transitioning the application from its original Codio and Jupyter Notebook environment to a standalone application running locally. Differences in Python versions, library dependencies, and database configuration required additional troubleshooting and testing. Overcoming these challenges helped me recognize the importance of documenting dependencies and configuration requirements so that an application can be reproduced in another development environment.</p>
+            <p>Finally, strengthening the CRUD module reinforced the importance of defensive programming when working with databases. An application may function correctly under normal circumstances but still contain weaknesses that could result in unintended data modification or loss. Implementing safeguards against empty update and delete queries helped me approach database operations with greater consideration for data integrity and security.</p>
+            <p>Overall, this enhancement represents my growth from developing applications that satisfy functional requirements to developing applications that also consider performance, scalability, security, and long-term maintainability. The knowledge and experience gained through this process will influence how I approach future database-driven software development projects, particularly when designing systems that must efficiently manage increasing amounts of data while maintaining reliability and usability.</p>
+          </div>
+        </details>
       </article>
     </section>
 
