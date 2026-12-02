@@ -869,6 +869,27 @@
           </a>
           <figcaption>Enhancement Two testing evidence. Select the image to view the full-size screenshot.</figcaption>
         </figure>
+
+        <details>
+          <summary>Read Full Reflective Narrative</summary>
+          <div class="narrative">
+            <h4>Artifact Description</h4>
+
+            <p>The artifact I selected is a C++ customer management application originally developed on October 14, 2026, as part of my CS 410 coursework. The program allows a user to sign in, view five investment company clients, and change each client&#x27;s selected service between brokerage and retirement. The original implementation stored service selections in five separate variables and relied on a chain of conditional statements to locate and update customers.</p>
+
+            <h4>Justification and Enhancements</h4>
+
+            <p>I chose this artifact because it demonstrates how data structure decisions affect the organization, scalability, and maintainability of a program. I introduced a Customer structure to keep each client&#x27;s ID, name, and service choice together. I then replaced the separate global service variables with an unordered_map keyed by customer ID. This allowed the update operation to find a record through a hash-table lookup instead of checking each possible client in a chain of conditionals. The average lookup cost is constant time, O(1), although worst-case hash-table lookup can be O(n). I also added a display option that copies customer records into a vector and uses std::sort with a comparison function to list names alphabetically. Sorting takes O(n log n) time, and copying records requires O(n) additional space. The standard client display is sorted by ID because unordered_map iteration does not guarantee any particular order. Together, these changes make the design easier to extend if more customers are added.</p>
+
+            <h4>Course Outcomes</h4>
+
+            <p>The primary outcome addressed by this enhancement is designing and evaluating computing solutions using algorithmic principles and appropriate data structures while considering design trade-offs. The unordered_map improves average-case record lookup but does not preserve display order, so I used a vector and sorting algorithm when ordered output is required. This enhancement also supports the outcome involving the use of computing techniques and tools to deliver a practical solution. The accompanying explanation and documented code contribute to professional technical communication.</p>
+
+            <h4>Reflection</h4>
+
+            <p>This enhancement helped me recognize the limitations of hardcoded variables and repeated conditional logic. The original program worked for five customers, but adding more clients would have required modifying several sections of code. Moving the customer information into a structure and hash table separated the data from the operations performed on it. A key design challenge was that an unordered_map supports efficient lookup but does not display records in a predictable order. I addressed that trade-off by building a vector of customer records and sorting it for presentation. I also kept validation of customer IDs and service choices so invalid selections would not change records. I compiled the enhanced application and exercised the alphabetical display and customer-update paths. The project reinforced that a data structure should be chosen for the operations the program needs rather than simply for convenience. The original demonstration login still uses a hardcoded password and does not verify user roles, so those issues remain outside the scope of this particular enhancement.</p>
+          </div>
+        </details>
       </article>
     </section>
 
