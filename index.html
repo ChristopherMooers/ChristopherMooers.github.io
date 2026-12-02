@@ -325,26 +325,14 @@
 
         <article class="card">
           <h3>Customer Management Application</h3>
-
-          <p class="technology">
-            C++ | CS 410
-          </p>
-
-          <span class="status">
-            Publication Forthcoming
-          </span>
-
+          <p class="technology">C++ | STL | CS 410</p>
+          <span class="status completed">Enhancement Complete</span>
           <p>
-            A customer management application selected
-            for algorithms and data structures enhancements,
-            emphasizing efficient customer lookup,
-            searching, sorting, and improved data
-            organization.
+            A customer management application enhanced through structured
+            customer records, hash-table lookup, alphabetical sorting,
+            and improved data organization.
           </p>
-
-          <a href="#enhancement-two">
-            View Project Overview
-          </a>
+          <a href="#enhancement-two">View Enhancement Two</a>
         </article>
 
         <article class="card">
@@ -410,7 +398,7 @@
 
       <p>
         <strong>Current Status:</strong>
-        Enhancement One completed. Additional capstone
+        Enhancements One and Two completed. Additional capstone
         materials will be published as the portfolio
         develops.
       </p>
@@ -816,37 +804,71 @@
     <!-- Enhancement Two -->
 
     <section id="enhancement-two">
-
       <h2>Enhancement Two</h2>
-
       <article class="artifact">
-
         <h3>Algorithms and Data Structures</h3>
-
-        <span class="status">
-          Publication Forthcoming
-        </span>
-
+        <span class="status completed">Enhancement Complete</span>
         <h4>Customer Management Application</h4>
-
         <p class="technology">
           Original Course: CS 410<br>
-          Technologies: C++, Visual Studio
+          Technologies: C++, Standard Template Library (STL)<br>
+          Enhancement Completed: November 2026
         </p>
-
         <p>
-          This artifact focuses on improving the organization,
-          efficiency, and maintainability of a customer
-          management application through appropriate data
-          structures and algorithms.
+          This artifact demonstrates improvements in data organization,
+          algorithm selection, efficiency, and maintainability within a
+          customer management application.
         </p>
-
         <p>
-          The original and enhanced source code, reflective
-          narrative, and testing evidence will be published
-          in this section.
+          The original application stored customer service selections in
+          separate global variables and used conditional branches to update
+          individual records. The enhanced application groups customer
+          information into structured records and uses a hash table for
+          customer lookup and a vector for sorted display.
         </p>
-
+        <h4>Implemented Enhancements</h4>
+        <ul>
+          <li>Customer struct containing ID, name, and service selection</li>
+          <li>std::unordered_map for average O(1) customer lookup by ID</li>
+          <li>std::vector and std::sort for display by ID or alphabetical name</li>
+          <li>O(n log n) sorting comparisons and O(n) auxiliary record storage</li>
+          <li>Reusable integer input handling and validation</li>
+          <li>Removal of separate global customer service variables</li>
+        </ul>
+        <div class="note">
+          <strong>Design Trade-offs:</strong> Hash-table lookup provides
+          average constant-time access, although worst-case lookup is linear.
+          Copying records into a vector allows ordered display without changing
+          the underlying hash table. The additional storage and sorting cost
+          are trade-offs for flexible presentation.
+        </div>
+        <div class="note">
+          <strong>Academic Demonstration:</strong> The original demonstration
+          authentication is retained and is not production secure. A production
+          application would require verified user accounts, secure password
+          storage, and appropriate authorization controls.
+        </div>
+        <h4>Source Code and Documentation</h4>
+        <div class="artifact-links">
+          <a class="button" href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-two/Original" target="_blank" rel="noopener noreferrer">Original Source Code</a>
+          <a class="button" href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-two/Enhanced" target="_blank" rel="noopener noreferrer">Enhanced Source Code</a>
+          <a class="button" href="https://github.com/ChristopherMooers/ChristopherMooers.github.io/tree/main/enhancement-two" target="_blank" rel="noopener noreferrer">Project Repository</a>
+          <a class="button" href="enhancement-two/Enhancement-Two-Narrative.docx" download>Download Narrative</a>
+        </div>
+        <h4>Testing and Validation</h4>
+        <p>
+          Functional testing demonstrated alphabetical customer sorting,
+          customer selection by ID, and successful service updates. The
+          screenshot shows Amy Friendly's service selection changing from
+          option 1 (Brokerage) to option 2 (Retirement), followed by a
+          correctly sorted display containing the updated record.
+        </p>
+        <figure>
+          <a href="enhancement-two/Enhancement-Two-TestResults.png" target="_blank" rel="noopener noreferrer">
+            <img class="evidence" src="enhancement-two/Enhancement-Two-TestResults.png" alt="Console output showing alphabetical customer sorting and a successful customer service update." loading="lazy">
+          </a>
+          <figcaption>Enhancement Two testing evidence. Select the image to view the full-size screenshot.</figcaption>
+        </figure>
       </article>
     </section>
 
