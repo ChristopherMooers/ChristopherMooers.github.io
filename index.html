@@ -257,6 +257,7 @@
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#portfolio">Capstone</a>
+    <a href="#code-review">Code Review</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -390,10 +391,10 @@
       </p>
 
       <p>
-        The portfolio will include original and enhanced
-        source code, a code review, reflective narratives,
-        testing evidence, and a professional
-        self-assessment.
+        The portfolio includes original and enhanced
+        source code, a written code review, reflective narratives,
+        and testing evidence. A professional self-assessment
+        will complete the portfolio.
       </p>
 
       <p>
@@ -997,30 +998,28 @@
     </section>
 
     <!-- Code Review -->
-
     <section id="code-review">
-
       <h2>Informal Code Review</h2>
-
       <article class="artifact">
-
-        <span class="status">
-          Publication Forthcoming
-        </span>
-
-        <p>
-          The capstone code review examines the original
-          functionality of the selected artifacts, identifies
-          opportunities for improvement, and explains the
-          planned enhancements across all three computer
-          science categories.
-        </p>
-
-        <p>
-          The code review video will be available here
-          as part of the completed ePortfolio.
-        </p>
-
+        <span class="status">Written Retrospective</span>
+        <p>This retrospective reviews the original functionality, areas for improvement, and enhancement decisions across the three capstone artifacts. It is provided in written form rather than as a recorded pre-enhancement walkthrough.</p>
+        <div class="artifact-links">
+          <a class="button" href="Code-Review.docx" download>Download Written Code Review</a>
+        </div>
+        <details>
+          <summary>Read Code Review Overview</summary>
+          <div class="narrative">
+            <h4>Software Design and Engineering</h4>
+            <p>The original C++ SQLite application used regular expressions to identify suspicious SQL input. Pattern matching can miss malicious variations or reject legitimate input. The enhancement introduced a reusable DatabaseManager, prepared statements, parameter binding, RAII resource management, and clearer error reporting. Testing addressed legitimate input, injection attempts, and database failures.</p>
+            <h4>Algorithms and Data Structures</h4>
+            <p>The original customer management application stored five service selections in separate global variables and used conditional branches to update records. The enhancement introduced structured customer records, hash-table lookup, and vector-based sorting. Average lookup is O(1), with O(n) worst-case lookup; sorted presentation requires O(n log n) comparisons and O(n) additional record storage. The demonstration authentication remains a limitation.</p>
+            <h4>Databases</h4>
+            <p>The original Python and MongoDB dashboard retrieved matching records before application-side pagination. The enhancement introduced database-side pagination, indexes, environment-based configuration, and CRUD safeguards. A representative compound-filter test reduced documents examined from 10,000 to 17 while preserving the 17 matching results. Index storage and write overhead remain important trade-offs.</p>
+            <h4>Program Outcome Alignment</h4>
+            <p>Readable code, documentation, and review materials support collaborative decision making and technical communication (outcomes one and two). Data structure selection and measured database trade-offs demonstrate solution evaluation (outcome three). Iterative testing and established development tools support practical implementation (outcome four). Parameter binding, configuration safeguards, and validation demonstrate a security mindset (outcome five).</p>
+            <p>For the complete written review, use the download link above. The original and enhanced source code, reflective narratives, and testing evidence are available in the corresponding enhancement sections.</p>
+          </div>
+        </details>
       </article>
     </section>
 
